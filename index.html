@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reino do Pudim — Sabores e Tabela Nutricional (120 ml)</title>
+  <meta name="description" content="Lista de sabores do Reino do Pudim com tabela nutricional por porção de 120 ml. Escaneado via QR Code nas embalagens."/>
+  <style>
+    :root{--bg:#0f1115;--card:#151924;--soft:#1c2230;--txt:#e8edf7;--muted:#a6b0c3;--brand:#f1b000;--accent:#7cc1ff}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0c0f15,#0f1115 30%);color:var(--txt)}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .crown{width:42px;height:42px;border-radius:12px;background:radial-gradient(100% 100% at 50% 0%,#ffd66b 0,#f1b000 60%,#b07b00 100%);display:grid;place-items:center;box-shadow:0 6px 24px rgba(241,176,0,.35)}
+    .crown svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+    h1{font-size:clamp(22px,3.2vw,32px);margin:0;font-weight:800;letter-spacing:.2px}
+    .muted{color:var(--muted)}
+    .card{background:linear-gradient(180deg,var(--card),#101521);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+    .search{flex:1;min-width:240px;display:flex;gap:10px;align-items:center;background:var(--soft);border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:14px}
+    .search input{flex:1;background:transparent;border:0;color:var(--txt);outline:none;font-size:15px}
+    .pill{font-size:13px;padding:8px 12px;border-radius:999px;background:var(--soft);border:1px solid rgba(255,255,255,.06);cursor:pointer}
+    .pill[aria-pressed="true"]{outline:2px solid var(--accent)}
+    .grid{display:grid;gap:12px}
+    @media(min-width:720px){.grid{grid-template-columns:1.2fr .8fr}}
+    .flavor{padding:12px 12px;border-radius:14px;background:linear-gradient(180deg,#121826,#0f121b);border:1px solid rgba(255,255,255,.06)}
+    .flavor h3{margin:0 0 4px;font-size:18px}
+    .badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+    .badge{font-size:12px;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:#0e1320;color:#cbd4e6}
+    .kcal{font-weight:700;color:#ffd66b}
+    .table{width:100%;border-collapse:collapse;background:#0b1018;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+    .table th,.table td{font-size:13px;padding:10px 12px;border-bottom:1px dashed rgba(255,255,255,.06);text-align:left}
+    .table th{color:#b5c0d8;font-weight:600;background:#0f1522}
+    .table tr:last-child td{border-bottom:0}
+    .empty{color:#96a2bb;font-style:italic}
+    details{border-radius:12px}
+    summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .foot{margin-top:18px;font-size:12px;color:#97a4c0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .btn{background:var(--brand);color:#2a1c00;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .notice{border-left:4px solid #ffb020;padding:10px 12px;background:#1a1f2b;border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="crown" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#3b2b00" xmlns="http://www.w3.org/2000/svg"><path fill="#3b2b00" d="M3 19h18v2H3z"/><path fill="#5a4300" d="M5 9l4 3 3-6 3 6 4-3 1 8H4z"/><path fill="#ffe08a" d="M12 4l2 4-2 4-2-4z"/></svg>
+        </div>
+        <div>
+          <h1>Reino do Pudim <span class="muted">• Sabores & Nutrição (120 ml)</span></h1>
+          <div class="muted" id="updatedAt">Atualizado em —</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn" id="btnPrint">Imprimir</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="toolbar">
+        <label class="search" for="search">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#9fb0cc"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5 1.5-1.5-5-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+          <input id="search" placeholder="Buscar sabor ou alérgenos (ex.: castanha, chocolate)" autocomplete="off"/>
+        </label>
+        <button class="pill" id="toggleAll">Expandir tudo</button>
+        <button class="pill" id="copyLink">Copiar link desta página</button>
+      </div>
+
+      <div class="notice">Valores por porção de <strong>120 ml</strong>. <strong>Estimativas</strong> baseadas em receita padrão. Ajuste conforme sua receita real.</div>
+    </div>
+
+    <section class="grid" id="list"></section>
+
+    <div class="foot">
+      <div>Contato: <strong>@reinodopudim</strong> • iFood: <strong>Reino do Pudim</strong></div>
+      <div>Informações informativas; ver alérgenos em cada sabor. Para crianças, evitar sabor Cachaça.</div>
+    </div>
+  </div>
+
+  <template id="tpl">
+    <details class="flavor">
+      <summary>
+        <h3><span class="name"></span></h3>
+        <span class="kcal"><span class="energy"></span></span>
+      </summary>
+      <div class="badges"></div>
+      <table class="table" role="table" aria-label="Tabela nutricional">
+        <thead><tr><th>Nutriente</th><th>Quantidade</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="muted" style="margin-top:8px"><span class="notes"></span></div>
+    </details>
+  </template>
+
+  <script>
+    const DATA = [
+      { name: "Tradicional (Leite Moça)", allergens: ["Leite", "Ovos"], energy_kcal: 379, carbs_g: 61.6, protein_g: 10.3, fat_total_g: 11.0, fat_saturated_g: 6.1, fat_trans_g: 0, fiber_g: 0, sodium_mg: 179, notes: "Estimativa por porção de 120 ml baseada em receita padrão (leite condensado, leite integral, 1/2 ovo e 10 g de caramelo)." },
+      { name: "Chocolate", allergens: ["Leite", "Ovos"], energy_kcal: 432, carbs_g: 67.3, protein_g: 10.9, fat_total_g: 14.0, fat_saturated_g: 7.9, fat_trans_g: 0, fiber_g: 0, sodium_mg: 187, notes: "Base tradicional + ~10 g de chocolate ao leite (32% cacau)." },
+      { name: "Doce de Leite", allergens: ["Leite", "Ovos"], energy_kcal: 399, carbs_g: 61.3, protein_g: 11.6, fat_total_g: 12.5, fat_saturated_g: 7.0, fat_trans_g: 0, fiber_g: 0, sodium_mg: 205, notes: "Base sem caramelo + ~15 g de doce de leite na calda." },
+      { name: "Ninho com Nutella", allergens: ["Leite", "Ovos", "Avelã"], energy_kcal: 486, carbs_g: 72.1, protein_g: 13.1, fat_total_g: 17.1, fat_saturated_g: 8.7, fat_trans_g: 0, fiber_g: 0, sodium_mg: 221, notes: "Base tradicional + ~8 g de leite Ninho em pó + ~12 g de Nutella (contém avelã)." },
+      { name: "Café", allergens: ["Leite", "Ovos"], energy_kcal: 379, carbs_g: 61.6, protein_g: 10.3, fat_total_g: 11.0, fat_saturated_g: 6.1, fat_trans_g: 0, fiber_g: 0, sodium_mg: 179, notes: "Base tradicional aromatizada com café forte (sem impacto significativo nos macronutrientes)." },
+      { name: "Chocolate com Menta", allergens: ["Leite", "Ovos"], energy_kcal: 432, carbs_g: 67.3, protein_g: 10.9, fat_total_g: 14.0, fat_saturated_g: 7.9, fat_trans_g: 0, fiber_g: 0, sodium_mg: 187, notes: "Base tradicional + ~10 g de chocolate ao leite + essência de menta." },
+      { name: "Paçoquinha", allergens: ["Leite", "Ovos", "Amendoim"], energy_kcal: 433, carbs_g: 66.2, protein_g: 11.9, fat_total_g: 14.3, fat_saturated_g: 6.8, fat_trans_g: 0, fiber_g: 0, sodium_mg: 199, notes: "Base tradicional + ~10 g de paçoquinha (contém amendoim)." },
+      { name: "Cachaça", allergens: ["Leite", "Ovos"], energy_kcal: 435, carbs_g: 61.6, protein_g: 10.3, fat_total_g: 11.0, fat_saturated_g: 6.1, fat_trans_g: 0, fiber_g: 0, sodium_mg: 179, notes: "Base tradicional + ~10 ml de cachaça (≈56 kcal de álcool). Contém álcool residual; não recomendado para crianças." },
+      { name: "Ovomaltine", allergens: ["Leite", "Ovos", "Glúten"], energy_kcal: 427, carbs_g: 71.2, protein_g: 11.2, fat_total_g: 11.5, fat_saturated_g: 6.4, fat_trans_g: 0, fiber_g: 0, sodium_mg: 208, notes: "Base tradicional + ~12 g de Ovomaltine (pode conter glúten)." },
+      { name: "Alpino", allergens: ["Leite", "Ovos"], energy_kcal: 443, carbs_g: 68.4, protein_g: 11.0, fat_total_g: 14.6, fat_saturated_g: 8.3, fat_trans_g: 0, fiber_g: 0, sodium_mg: 188, notes: "Base tradicional + ~12 g de chocolate ao leite Alpino." },
+      { name: "KitKat", allergens: ["Leite", "Ovos", "Glúten", "Soja"], energy_kcal: 457, carbs_g: 71.2, protein_g: 11.4, fat_total_g: 14.9, fat_saturated_g: 8.2, fat_trans_g: 0, fiber_g: 0, sodium_mg: 187, notes: "Base tradicional + ~15 g de KitKat (contém glúten e lecitina de soja)." }
+    ];
+
+    const list = document.getElementById('list');
+    const tpl = document.getElementById('tpl');
+    const search = document.getElementById('search');
+    const toggleAll = document.getElementById('toggleAll');
+    const copyLink = document.getElementById('copyLink');
+    const updatedAt = document.getElementById('updatedAt');
+
+    function fmt(v, unit){ if(v===null||v===undefined||v==='') return '—'; return (unit==='mg'?Math.round(v):v) + (unit?(' '+unit):''); }
+    const FIELDS = [
+      ['Valor energético', (f)=> f.energy_kcal, 'kcal'],
+      ['Carboidratos', (f)=> f.carbs_g, 'g'],
+      ['Proteínas', (f)=> f.protein_g, 'g'],
+      ['Gorduras totais', (f)=> f.fat_total_g, 'g'],
+      ['Gorduras saturadas', (f)=> f.fat_saturated_g, 'g'],
+      ['Gorduras trans', (f)=> f.fat_trans_g, 'g'],
+      ['Fibra alimentar', (f)=> f.fiber_g, 'g'],
+      ['Sódio', (f)=> f.sodium_mg, 'mg']
+    ];
+
+    function render(data){
+      list.innerHTML='';
+      data.forEach(f=>{
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('.name').textContent = f.name;
+        node.querySelector('.energy').textContent = fmt(f.energy_kcal,'kcal');
+        const badges = node.querySelector('.badges');
+        (f.allergens||[]).forEach(a=>{ const b=document.createElement('span'); b.className='badge'; b.textContent='Alérgeno: '+a; badges.appendChild(b); });
+        const tbody = node.querySelector('tbody');
+        FIELDS.forEach(([label,get,unit])=>{ const tr=document.createElement('tr'); const td1=document.createElement('td'); td1.textContent=label; const td2=document.createElement('td'); const val=get(f); td2.innerHTML=val==null?'<span class="empty">— adicionar</span>':fmt(val,unit); tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr); });
+        node.querySelector('.notes').textContent = f.notes||'';
+        list.appendChild(node);
+      });
+    }
+
+    function applySearch(){
+      const q = search.value.trim().toLowerCase();
+      const filtered = !q?DATA:DATA.filter(f=> f.name.toLowerCase().includes(q) || (f.allergens||[]).some(a=>a.toLowerCase().includes(q)) );
+      render(filtered);
+    }
+
+    search.addEventListener('input', applySearch);
+    toggleAll.addEventListener('click',()=>{ const openAny=Array.from(document.querySelectorAll('details')).some(d=>!d.open); document.querySelectorAll('details').forEach(d=> d.open=openAny); toggleAll.setAttribute('aria-pressed', String(openAny)); toggleAll.textContent=openAny? 'Recolher tudo':'Expandir tudo'; });
+    copyLink.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(location.href); copyLink.textContent='Link copiado!'; setTimeout(()=>copyLink.textContent='Copiar link desta página',1500);}catch(e){ alert('Não foi possível copiar.'); } });
+    document.getElementById('btnPrint').addEventListener('click', ()=> window.print());
+
+    const now=new Date(); const pad=n=> String(n).padStart(2,'0');
+    updatedAt.textContent = `Atualizado em ${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()}`;
+    render(DATA);
+  </script>
+</body>
+</html>
